@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog Pessoal</title>
+    <style>
+        /* Variáveis de cores: Paleta Azul e Amarelo */
+        :root {
+            --cor-fundo: #f0f4f8;          /* Azul acinzentado bem claro */
+            --cor-primaria: #1a365d;       /* Azul escuro profundo */
+            --cor-secundaria: #0077b6;     /* Azul intermediário */
+            --cor-destaque: #ffcc00;       /* Amarelo vibrante */
+            --cor-destaque-hover: #e6b800; /* Amarelo um pouco mais escuro para o hover */
+            --cor-texto: #2d3748;          /* Grafite escuro para leitura confortável */
+            --cor-texto-suave: #4a5568;    /* Cinza escuro para resumos */
+            --cor-card: #ffffff;           /* Branco para os blocos */
+        }
+
+        /* Configurações Globais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegação */
+        nav {
+            background-color: var(--cor-primaria);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--cor-destaque); /* Linha amarela abaixo do menu */
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--cor-destaque); /* Logo em amarelo */
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color: var(--cor-destaque); /* Link fica amarelo ao passar o mouse */
+        }
+
+        /* Banner Principal */
+        .banner {
+            background-color: var(--cor-secundaria);
+            background-image: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            color: #e2e8f0;
+        }
+
+        /* Grid do Conteúdo */
+        .layout-grid {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        /* Area dos Posts */
+        .posts-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card-post {
+            background-color: var(--cor-card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(26, 54, 93, 0.08); /* Sombra levemente azulada */
+            border-left: 5px solid var(--cor-secundaria);  /* Detalhe lateral em azul */
+        }
+
+        /* Container da imagem para controlar o zoom */
+        .img-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .card-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Efeito de zoom ao passar o mouse na imagem do post */
+        .card-post:hover img {
+            transform: scale(1.05);
+        }
+
+        .conteudo-post {
+            padding: 25px;
+        }
+
+        .data-post {
+            color: var(--cor-secundaria);
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .conteudo-post h2 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            color: var(--cor-primaria); /* Títulos dos posts em azul escuro */
+        }
+
+        .conteudo-post p {
+            color: var(--cor-texto-suave);
+            margin-bottom: 20px;
+        }
+
+        /* Botão Amarelo com Texto Escuro */
+        .btn-ler-mais {
+            display: inline-block;
+            background-color: var(--cor-destaque);
+            color: var(--cor-primaria);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-ler-mais:hover {
+            background-color: var(--cor-destaque-hover);
+            transform: translateY(-2px); /* Leve efeito de subir ao passar o mouse */
+        }
+
+        /* Barra Lateral (Sidebar) */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .widget {
+            background-color: var(--cor-card);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(26, 54, 93, 0.08);
+        }
+
+        .widget h3 {
+            border-bottom: 3px solid var(--cor-destaque); /* Linha amarela abaixo dos títulos da barra lateral */
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: var(--cor-primaria);
+        }
+
+        .widget-sobre img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 15px;
+            object-fit: cover;
+            border: 3px solid var(--cor-secundaria); /* Borda azul na foto */
+        }
+
+        .widget-sobre p {
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--cor-texto-suave);
+        }
+
+        .lista-categorias {
+            list-style: none;
+        }
+
+        .lista-categorias li {
+            margin-bottom: 8px;
+        }
+
+        .lista-categorias a {
+            color: var(--cor-texto);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .lista-categorias a:hover {
+            color: var(--cor-secundaria);
+            font-weight: bold;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-primaria);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--cor-destaque); /* Linha amarela acima do rodapé */
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+            }
+            .img-container {
+                height: 220px;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Superior -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">DevBlog</a>
+            <ul class="menu">
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Artigos</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner de Boas-Vindas com Degradê Azul -->
+    <header class="banner">
+        <h1>Bem-vindo ao Meu Universo Digital</h1>
+        <p>Compartilhando insights sobre programação, rotina e criatividade.</p>
+    </header>
+
+    <!-- Estrutura Principal -->
+    <div class="layout-grid">
+        
+        <!-- Coluna de Posts -->
+        <main class="posts-area">
+            
+            <!-- Post 1 -->
+            <article class="card-post">
+                <div class="img-container">
+                    <img src="https://unsplash.com" alt="Tela de computador mostrando linhas de código fonte">
+                </div>
+                <div class="conteudo-post">
+                    <span class="data-post">Em destaque • Tecnologia</span>
+                    <h2>Como Começar na Programação do Zero</h2>
+                    <p>Entrar no mundo do desenvolvimento pode parecer intimidador no início. Neste artigo, separamos as principais linguagens para iniciantes, como focar nos fundamentos e quais caminhos seguir para conquistar sua primeira oportunidade no mercado de trabalho.</p>
+                    <a href="#" class="btn-ler-mais">Ler Artigo Completo</a>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="card-post">
+                <div class="img-container">
+                    <img src="https://unsplash.com" alt="Notebook aberto em uma mesa de trabalho organizada">
+                </div>
+                <div class="conteudo-post">
+                    <span class="data-post">Produtividade</span>
+                    <h2>Dicas de Organização para Desenvolvedores</h2>
+                    <p>Manter o foco em meio a tantas notificações e prazos é um desafio diário. Descubra como técnicas simples de gerenciamento de tempo, como o método Pomodoro e blocos de trabalho focado, podem aumentar sua entrega sem queimar sua energia mental.</p>
+                    <a href="#" class="btn-ler-mais">Ler Artigo Completo</a>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- Barra Lateral -->
